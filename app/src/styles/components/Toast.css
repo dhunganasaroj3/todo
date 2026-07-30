@@ -1,0 +1,109 @@
+.toast-container {
+  position: fixed;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideInUp 0.3s ease;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.toast.removing {
+  animation: slideOutDown 0.3s ease forwards;
+}
+
+.toast-success {
+  border-left: 3px solid var(--green);
+  background: linear-gradient(90deg, rgba(76, 175, 80, 0.1), var(--surface));
+}
+
+.toast-error {
+  border-left: 3px solid var(--red);
+  background: linear-gradient(90deg, rgba(255, 67, 54, 0.1), var(--surface));
+}
+
+.toast-warning {
+  border-left: 3px solid var(--amber-deep);
+  background: linear-gradient(90deg, rgba(251, 192, 45, 0.1), var(--surface));
+}
+
+.toast-info {
+  border-left: 3px solid var(--primary);
+  background: linear-gradient(90deg, rgba(63, 81, 181, 0.1), var(--surface));
+}
+
+.toast-message {
+  flex: 1;
+  font-size: var(--size-sm);
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.toast-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.toast-close:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .toast-container {
+    bottom: var(--space-2);
+    right: var(--space-2);
+    left: var(--space-2);
+  }
+
+  .toast {
+    width: 100%;
+  }
+}

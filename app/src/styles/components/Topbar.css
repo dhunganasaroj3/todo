@@ -1,0 +1,118 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--background);
+  border-bottom: 1px solid var(--outline);
+  height: 64px;
+  gap: var(--space-4);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.topbar-menu-btn:hover {
+  background: var(--surface-variant);
+}
+
+.topbar-title {
+  margin: 0;
+  font-size: var(--size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  background: var(--surface-variant);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  flex: 1;
+  max-width: 300px;
+  height: 40px;
+}
+
+.search-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--on-surface-variant);
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: var(--size-sm);
+  color: var(--text-primary);
+}
+
+.search-input::placeholder {
+  color: var(--on-surface-variant);
+}
+
+.topbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.topbar-btn:hover {
+  background: var(--surface-variant);
+  color: var(--text-primary);
+}
+
+.theme-toggle {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 860px) {
+  .topbar-menu-btn {
+    display: flex;
+  }
+
+  .topbar-search {
+    max-width: 100%;
+    flex: 1;
+  }
+
+  .topbar-title {
+    font-size: var(--size-md);
+  }
+}

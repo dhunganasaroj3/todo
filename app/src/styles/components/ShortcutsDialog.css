@@ -1,0 +1,39 @@
+.shortcuts-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--outline);
+}
+
+.shortcut-item:last-child {
+  border-bottom: none;
+}
+
+.shortcut-key {
+  flex-shrink: 0;
+  min-width: 100px;
+  padding: var(--space-1) var(--space-2);
+  background: var(--surface-variant);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-sm);
+  font-family: monospace;
+  font-size: var(--size-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.shortcut-desc {
+  font-size: var(--size-sm);
+  color: var(--text-secondary);
+}

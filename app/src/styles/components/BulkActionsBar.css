@@ -1,0 +1,117 @@
+.bulk-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  background: var(--primary-container);
+  border-bottom: 1px solid var(--outline);
+  flex-wrap: wrap;
+}
+
+.bulk-select-info {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--on-primary-container);
+}
+
+.bulk-actions-spacer {
+  flex: 1;
+}
+
+.bulk-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.bulk-action,
+.bulk-action-cancel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--on-primary-container);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.bulk-action:hover,
+.bulk-action-cancel:hover {
+  background-color: var(--surface-variant);
+}
+
+.bulk-action > span,
+.bulk-action-cancel > span {
+  font-size: 18px;
+}
+
+.bulk-action-delete {
+  background: var(--error);
+  color: #fff;
+}
+
+.bulk-action-delete:hover {
+  background-color: var(--error);
+  opacity: 0.9;
+}
+
+.bulk-action-cancel {
+  background: transparent;
+  color: var(--on-primary-container);
+  padding: 8px;
+}
+
+.bulk-action-popover-wrapper {
+  position: relative;
+}
+
+.bulk-action-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-raised);
+  padding: 6px;
+  z-index: 10;
+  min-width: 150px;
+}
+
+.popover-option {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.popover-option:hover {
+  background-color: var(--surface-variant);
+}
+
+.tag-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--outline);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.tag-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}

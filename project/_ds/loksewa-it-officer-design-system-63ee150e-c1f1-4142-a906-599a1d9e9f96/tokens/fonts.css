@@ -1,0 +1,14 @@
+/* ============================================================
+   Loksewa IT Officer — Webfonts
+   The Android app renders on the platform's default sans-serif,
+   which is Roboto. We load Roboto here so web recreations match
+   the device 1:1. (Substitution note: this is Android's own UI
+   font, not a stand-in — visually identical to the app.)
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&family=Roboto+Mono:wght@400;500&display=swap");
+
+/* Roboto Mono is used for code spans inside Markdown lesson bodies. */
+:root {
+  --font-mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}

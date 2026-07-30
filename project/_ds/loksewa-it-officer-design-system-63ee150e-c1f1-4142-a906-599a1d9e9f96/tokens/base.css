@@ -1,0 +1,35 @@
+/* ============================================================
+   Loksewa IT Officer — Base reset & type helpers
+   Minimal global resets + ready-made text-style classes that
+   map onto the typography tokens. Components and cards can use
+   these or read the raw --tokens directly.
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Text style helpers ---- */
+.t-display   { font-size: var(--display-size);   line-height: var(--display-line);   font-weight: var(--display-weight);   letter-spacing: var(--display-track); }
+.t-headline-lg { font-size: var(--headline-lg-size); line-height: var(--headline-lg-line); font-weight: var(--headline-lg-weight); letter-spacing: var(--headline-lg-track); }
+.t-headline-md { font-size: var(--headline-md-size); line-height: var(--headline-md-line); font-weight: var(--headline-md-weight); letter-spacing: var(--headline-md-track); }
+.t-headline-sm { font-size: var(--headline-sm-size); line-height: var(--headline-sm-line); font-weight: var(--headline-sm-weight); letter-spacing: var(--headline-sm-track); }
+.t-title-lg  { font-size: var(--title-lg-size);  line-height: var(--title-lg-line);  font-weight: var(--title-lg-weight);  letter-spacing: var(--title-lg-track); }
+.t-title-md  { font-size: var(--title-md-size);  line-height: var(--title-md-line);  font-weight: var(--title-md-weight); }
+.t-title-sm  { font-size: var(--title-sm-size);  line-height: var(--title-sm-line);  font-weight: var(--title-sm-weight); }
+.t-body-lg   { font-size: var(--body-lg-size);   line-height: var(--body-lg-line); }
+.t-body-md   { font-size: var(--body-md-size);   line-height: var(--body-md-line); }
+.t-body-sm   { font-size: var(--body-sm-size);   line-height: var(--body-sm-line); }
+.t-label-lg  { font-size: var(--label-lg-size);  font-weight: var(--label-lg-weight); letter-spacing: var(--label-lg-track); }
+.t-label-md  { font-size: var(--label-md-size);  font-weight: var(--label-md-weight); }
+.t-label-sm  { font-size: var(--label-sm-size);  font-weight: var(--label-sm-weight); letter-spacing: var(--label-sm-track); text-transform: uppercase; }
+.t-number    { font-family: var(--font-number); font-weight: var(--fw-black); letter-spacing: -1px; }
+
+.t-muted { color: var(--text-secondary); }

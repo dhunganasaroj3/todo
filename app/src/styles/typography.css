@@ -1,0 +1,82 @@
+/* ============================================================
+   Loksewa IT Officer — Typography tokens
+   The app stays on the platform sans-serif (Roboto on Android)
+   to keep the APK lean and offline. On the web we load Roboto
+   to match exactly. Scale mirrors Material 3 with tightened
+   weights, tracking and line-height (ui/theme/Type.kt).
+   ============================================================ */
+
+:root {
+  /* Family — Roboto == Android's default sans-serif */
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-number: var(--font-sans); /* heavy, negative-tracked numerals */
+
+  /* Weights */
+  --fw-normal:   400; /* @kind font */
+  --fw-medium:   500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold:     700; /* @kind font */
+  --fw-extra:    800; /* @kind font */
+  --fw-black:    900; /* @kind font */
+
+  /* ---- Type scale (size / line-height / weight / tracking) ---- */
+  /* Display — big numbers, hero welcome */
+  --display-size: 36px;
+  --display-line: 44px;
+  --display-weight: var(--fw-black);
+  --display-track: -0.5px;
+
+  /* Headline large — screen titles ("Loksewa IT Officer", "Practice") */
+  --headline-lg-size: 32px;
+  --headline-lg-line: 40px;
+  --headline-lg-weight: var(--fw-extra);
+  --headline-lg-track: -0.5px;
+
+  /* Headline medium — section screen titles ("Progress", "Settings") */
+  --headline-md-size: 26px;
+  --headline-md-line: 32px;
+  --headline-md-weight: var(--fw-extra);
+  --headline-md-track: -0.4px;
+
+  /* Headline small — sub-screen titles ("Mock Tests", "Model Q&A") */
+  --headline-sm-size: 24px;
+  --headline-sm-line: 32px;
+  --headline-sm-weight: var(--fw-bold);
+  --headline-sm-track: -0.3px;
+
+  /* Title large — exam hero card title */
+  --title-lg-size: 22px;
+  --title-lg-line: 28px;
+  --title-lg-weight: var(--fw-bold);
+  --title-lg-track: -0.2px;
+
+  /* Title medium — card headings */
+  --title-md-size: 18px;
+  --title-md-line: 24px;
+  --title-md-weight: var(--fw-semibold);
+  --title-md-track: 0; /* @kind font */
+
+  /* Title small — list item headings */
+  --title-sm-size: 15px;
+  --title-sm-line: 20px;
+  --title-sm-weight: var(--fw-semibold);
+  --title-sm-track: 0; /* @kind font */
+
+  /* Body */
+  --body-lg-size: 16px;
+  --body-lg-line: 24px;
+  --body-md-size: 14px;
+  --body-md-line: 21px;
+  --body-sm-size: 12px;
+  --body-sm-line: 18px;
+
+  /* Labels — buttons, chips, metadata */
+  --label-lg-size: 14px;
+  --label-lg-weight: var(--fw-semibold);
+  --label-lg-track: 0.1px;
+  --label-md-size: 12px;
+  --label-md-weight: var(--fw-medium);
+  --label-sm-size: 11px;
+  --label-sm-weight: var(--fw-medium);
+  --label-sm-track: 0.4px;  /* uppercase section labels */
+}

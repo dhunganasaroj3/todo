@@ -1,0 +1,129 @@
+.sidebar {
+  width: 280px;
+  background: var(--surface-variant);
+  border-right: 1px solid var(--outline);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--outline);
+}
+
+.sidebar-title {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3) 0;
+}
+
+.sidebar-section {
+  padding: var(--space-2) var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.sidebar-label {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--size-xs);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  margin: 0 var(--space-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--size-sm);
+  transition: all 0.2s ease;
+  width: calc(100% - var(--space-4));
+  text-align: left;
+}
+
+.sidebar-item:hover {
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.sidebar-item.active {
+  background: var(--primary);
+  color: white;
+  font-weight: 500;
+}
+
+.sidebar-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.project-item {
+  gap: var(--space-2);
+}
+
+.project-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: white;
+  font-weight: 600;
+}
+
+.add-project {
+  gap: var(--space-3);
+  color: var(--on-surface-variant);
+}
+
+.add-project:hover {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.stats-item {
+  gap: var(--space-3);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--outline);
+  margin: var(--space-2) 0;
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 40;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}

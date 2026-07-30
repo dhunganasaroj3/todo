@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/loksewa-it-officer-design-system-63ee150e-c1f1-4142-a906-599a1d9e9f96/tokens/fonts.css"></link>
+  <link rel="stylesheet" href="_ds/loksewa-it-officer-design-system-63ee150e-c1f1-4142-a906-599a1d9e9f96/tokens/colors.css"></link>
+  <link rel="stylesheet" href="_ds/loksewa-it-officer-design-system-63ee150e-c1f1-4142-a906-599a1d9e9f96/tokens/typography.css"></link>
+  <link rel="stylesheet" href="_ds/loksewa-it-officer-design-system-63ee150e-c1f1-4142-a906-599a1d9e9f96/tokens/spacing.css"></link>
+  <link rel="stylesheet" href="_ds/loksewa-it-officer-design-system-63ee150e-c1f1-4142-a906-599a1d9e9f96/tokens/base.css"></link>
+  <link rel="stylesheet" href="_ds/loksewa-it-officer-design-system-63ee150e-c1f1-4142-a906-599a1d9e9f96/styles.css"></link>
+  <script src="_ds/loksewa-it-officer-design-system-63ee150e-c1f1-4142-a906-599a1d9e9f96/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0"></link>
+  <style>
+    body { margin: 0; }
+    * { box-sizing: border-box; }
+    a { color: var(--primary); }
+    a:hover { color: var(--indigo-light); }
+    input::placeholder, textarea::placeholder { color: var(--on-surface-variant); opacity: 0.8; }
+    input, textarea, select, button { font-family: var(--font-sans); }
+    @keyframes taskIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: var(--outline); border-radius: 8px; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" style="min-height:100vh;display:flex;background:var(--background);color:var(--text-primary);font-family:var(--font-sans);position:relative;overflow:hidden;">
+
+  <div style="{{ overlayStyle }}" onClick="{{ toggleSidebar }}"></div>
+
+  <aside style="{{ sidebarStyle }}">
+    <div style="display:flex;flex-direction:column;height:100%;padding:18px 14px;gap:2px;overflow-y:auto;">
+      <div style="display:flex;align-items:center;gap:10px;padding:4px 8px 16px;">
+        <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.GradientBadge" icon="checklist" gradient="var(--grad-nrb)" size="{{ badgeLg }}" hint-size="36px,36px"></x-import>
+        <div style="font-size:19px;font-weight:800;letter-spacing:-0.3px;">Tasks</div>
+      </div>
+
+      <sc-for list="{{ smartViews }}" as="v" hint-placeholder-count="5">
+        <div style="{{ v.rowStyle }}" onClick="{{ v.onClick }}">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:20px;">{{ v.icon }}</span>
+          <span style="flex:1;font-size:14px;font-weight:600;">{{ v.label }}</span>
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Pill" tone="neutral" hint-size="auto,24px">{{ v.count }}</x-import>
+        </div>
+      </sc-for>
+
+      <div style="height:10px;"></div>
+      <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.SectionLabel" hint-size="auto,24px">Projects</x-import>
+
+      <sc-for list="{{ projectsView }}" as="p" hint-placeholder-count="3">
+        <div style="{{ p.rowStyle }}" onClick="{{ p.onClick }}">
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.GradientBadge" icon="{{ p.icon }}" gradient="{{ p.gradient }}" size="{{ badgeMd }}" hint-size="28px,28px"></x-import>
+          <span style="flex:1;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ p.name }}</span>
+          <span style="font-size:12px;color:var(--text-secondary);">{{ p.count }}</span>
+          <button type="button" onClick="{{ p.onDelete }}" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;color:var(--text-secondary);" aria-label="Delete project">
+            <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:16px;">close</span>
+          </button>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ addingProject }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:6px;padding:6px 8px;">
+          <input type="text" value="{{ newProjectInput }}" onChange="{{ setNewProjectInput }}" onKeyDown="{{ onProjectInputKeyDown }}" placeholder="Project name" autoFocus="{{ true }}" style="flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1.5px solid var(--outline);background:var(--surface);color:var(--text-primary);font-size:13px;"></input>
+          <button type="button" onClick="{{ addProject }}" style="background:var(--primary);color:var(--on-primary);border:none;border-radius:10px;padding:0 10px;cursor:pointer;font-size:13px;font-weight:600;">Add</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notAddingProject }}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ toggleAddProject }}" style="display:flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;color:var(--text-secondary);padding:8px 12px;font-size:13px;font-weight:600;">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:18px;">add</span>
+          Add project
+        </button>
+      </sc-if>
+
+      <sc-if value="{{ hasTags }}" hint-placeholder-val="{{ false }}">
+        <div style="height:10px;"></div>
+        <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.SectionLabel" hint-size="auto,24px">Tags</x-import>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px;">
+          <sc-for list="{{ tagsView }}" as="t" hint-placeholder-count="3">
+            <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Chip" selected="{{ t.selected }}" onClick="{{ t.onClick }}" hint-size="auto,32px">{{ t.tag }}</x-import>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <div style="flex:1;"></div>
+
+      <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--outline);padding-top:10px;">
+        <div style="{{ statsRowStyle }}" onClick="{{ goToStats }}">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:20px;">insights</span>
+          <span style="flex:1;font-size:14px;font-weight:600;">Progress</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:20px;">dark_mode</span>
+          <span style="flex:1;font-size:14px;font-weight:600;">Dark mode</span>
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Switch" checked="{{ isDark }}" onChange="{{ themeToggle }}" hint-size="52px,32px"></x-import>
+        </div>
+        <div style="display:flex;gap:6px;padding:6px 12px 2px;">
+          <button type="button" onClick="{{ exportData }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--surface-variant);color:var(--text-primary);border:none;border-radius:10px;padding:8px;cursor:pointer;font-size:12px;font-weight:600;">
+            <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:16px;">download</span>Export
+          </button>
+          <button type="button" onClick="{{ triggerImport }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--surface-variant);color:var(--text-primary);border:none;border-radius:10px;padding:8px;cursor:pointer;font-size:12px;font-weight:600;">
+            <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:16px;">upload</span>Import
+          </button>
+        </div>
+        <input ref="{{ fileInputRef }}" type="file" accept="application/json" onChange="{{ handleImportFile }}" style="display:none;"></input>
+        <button type="button" onClick="{{ toggleShortcuts }}" style="display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:10px 12px;color:var(--text-secondary);font-size:12px;font-weight:600;">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:18px;">keyboard</span>Keyboard shortcuts
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;display:flex;flex-direction:column;height:100vh;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--outline);flex-wrap:wrap;">
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ toggleSidebar }}" style="background:none;border:none;cursor:pointer;display:flex;color:var(--text-primary);" aria-label="Open menu">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:24px;">menu</span>
+        </button>
+      </sc-if>
+      <div style="min-width:120px;">
+        <div style="font-size:22px;font-weight:800;letter-spacing:-0.3px;">{{ viewTitle }}</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">{{ taskCountLabel }}</div>
+      </div>
+      <div style="flex:1;"></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;background:var(--surface-variant);border-radius:999px;padding:9px 14px;min-width:200px;">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:18px;color:var(--on-surface-variant);">search</span>
+          <input ref="{{ searchRef }}" type="text" value="{{ search }}" onChange="{{ onSearchChange }}" placeholder="Search tasks, notes, tags…" style="flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:13px;color:var(--text-primary);"></input>
+        </div>
+        <select value="{{ sort }}" onChange="{{ onSortChange }}" style="padding:9px 12px;border-radius:999px;border:1.5px solid var(--outline);background:var(--surface);color:var(--text-primary);font-size:13px;font-weight:600;cursor:pointer;">
+          <option value="manual">Manual order</option>
+          <option value="due">Due date</option>
+          <option value="priority">Priority</option>
+          <option value="created">Created date</option>
+          <option value="alpha">Alphabetical</option>
+        </select>
+        <button type="button" onClick="{{ toggleFilterOpen }}" style="{{ filterButtonStyle }}">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:18px;">tune</span>Filter
+        </button>
+        <button type="button" onClick="{{ toggleBulkMode }}" style="{{ bulkButtonStyle }}">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:18px;">checklist</span>Select
+        </button>
+        <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Button" variant="filled" onClick="{{ openNewTask }}" hint-size="auto,44px">
+          <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:18px;">add</span>Add task
+        </x-import>
+      </div>
+    </div>
+
+    <sc-if value="{{ filterOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px 24px;border-bottom:1px solid var(--outline);background:var(--surface);display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Priority</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <sc-for list="{{ priorityOptions }}" as="p" hint-placeholder-count="4">
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Chip" selected="{{ p.selected }}" onClick="{{ p.onClick }}" hint-size="auto,32px">{{ p.label }}</x-import>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Due</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <sc-for list="{{ dueFilterOptions }}" as="d" hint-placeholder-count="5">
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Chip" selected="{{ d.selected }}" onClick="{{ d.onClick }}" hint-size="auto,32px">{{ d.label }}</x-import>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ showStatusFilter }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Status</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <sc-for list="{{ statusFilterOptions }}" as="s" hint-placeholder-count="3">
+                <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Chip" selected="{{ s.selected }}" onClick="{{ s.onClick }}" hint-size="auto,32px">{{ s.label }}</x-import>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ hasActiveFilters }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ clearFilters }}" style="align-self:flex-start;background:none;border:none;color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;padding:2px;">Clear filters</button>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 24px;background:var(--primary-container);border-bottom:1px solid var(--outline);flex-wrap:wrap;">
+        <span style="font-size:13px;font-weight:700;color:var(--on-primary-container);">{{ bulkCount }} selected</span>
+        <div style="flex:1;"></div>
+        <button type="button" onClick="{{ bulkComplete }}" style="{{ bulkActionBtnStyle }}">Complete</button>
+        <div style="position:relative;">
+          <button type="button" onClick="{{ toggleMoveTarget }}" style="{{ bulkActionBtnStyle }}">Move to…</button>
+          <sc-if value="{{ moveTargetOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:calc(100% + 6px);left:0;background:var(--surface);border-radius:12px;box-shadow:var(--shadow-raised);padding:6px;z-index:10;min-width:160px;">
+              <sc-for list="{{ moveProjectOptions }}" as="mp" hint-placeholder-count="3">
+                <div onClick="{{ mp.onClick }}" style="padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text-primary);">{{ mp.name }}</div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div style="position:relative;">
+          <button type="button" onClick="{{ toggleBulkTagInput }}" style="{{ bulkActionBtnStyle }}">Add tag</button>
+          <sc-if value="{{ bulkTagOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:calc(100% + 6px);left:0;background:var(--surface);border-radius:12px;box-shadow:var(--shadow-raised);padding:8px;z-index:10;display:flex;gap:6px;">
+              <input type="text" value="{{ bulkTagInput }}" onChange="{{ onBulkTagInputChange }}" onKeyDown="{{ onBulkTagKeyDown }}" placeholder="Tag name" autoFocus="{{ true }}" style="padding:8px 10px;border-radius:8px;border:1.5px solid var(--outline);font-size:13px;min-width:120px;"></input>
+              <button type="button" onClick="{{ applyBulkTag }}" style="background:var(--primary);color:var(--on-primary);border:none;border-radius:8px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer;">Add</button>
+            </div>
+          </sc-if>
+        </div>
+        <button type="button" onClick="{{ openBulkDeleteConfirm }}" style="{{ bulkDeleteBtnStyle }}">Delete</button>
+        <button type="button" onClick="{{ clearSelection }}" style="background:none;border:none;color:var(--on-primary-container);font-size:13px;font-weight:600;cursor:pointer;">Cancel</button>
+      </div>
+    </sc-if>
+
+    <div style="flex:1;overflow-y:auto;padding:20px 24px 100px;">
+      <sc-if value="{{ viewIsStats }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;max-width:760px;">
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Card" hint-size="100%,140px">
+            <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;">
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.StatBlock" value="{{ stats.total }}" label="Total" hint-size="auto,60px"></x-import>
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.StatBlock" value="{{ stats.completed }}" label="Completed" color="var(--green)" hint-size="auto,60px"></x-import>
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.StatBlock" value="{{ stats.pctLabel }}" label="Completion" color="var(--primary)" hint-size="auto,60px"></x-import>
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.StatBlock" value="{{ stats.streakLabel }}" label="Day streak" color="var(--amber-deep)" hint-size="auto,60px"></x-import>
+            </div>
+          </x-import>
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Card" hint-size="100%,200px">
+            <div style="font-size:14px;font-weight:700;margin-bottom:12px;">Tasks per project</div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <sc-for list="{{ statsPerProjectView }}" as="sp" hint-placeholder-count="3">
+                <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.ProgressBar" value="{{ sp.pct }}" label="{{ sp.name }}" hint-size="100%,30px"></x-import>
+              </sc-for>
+            </div>
+          </x-import>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ viewIsList }}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;color:var(--text-secondary);gap:10px;">
+            <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:48px;color:var(--outline);">{{ emptyIcon }}</span>
+            <div style="font-size:16px;font-weight:700;color:var(--text-primary);">{{ emptyTitle }}</div>
+            <div style="font-size:13px;max-width:320px;">{{ emptySubtitle }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ hasTasks }}" hint-placeholder-val="{{ true }}">
+          <div style="{{ taskListStyle }}">
+            <sc-for list="{{ tasksView }}" as="item" hint-placeholder-count="4">
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Card" hint-size="100%,80px" style="{{ item.cardStyle }}" draggable="{{ item.draggableAttr }}" onDragStart="{{ item.onDragStart }}" onDragOver="{{ item.onDragOver }}" onDrop="{{ item.onDrop }}" onDragEnd="{{ item.onDragEnd }}" onClick="{{ item.openEdit }}">
+                <sc-if value="{{ bulkMode }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" onClick="{{ item.toggleSelect }}" style="background:none;border:none;cursor:pointer;padding:2px;flex:none;display:flex;">
+                    <span class="material-symbols-rounded" style="{{ item.selectIconStyle }}">{{ item.selectIcon }}</span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{ notBulkMode }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" onClick="{{ item.toggleComplete }}" style="background:none;border:none;cursor:pointer;padding:2px;flex:none;display:flex;" aria-label="Toggle complete">
+                    <span class="material-symbols-rounded" style="{{ item.checkIconStyle }}">{{ item.checkIcon }}</span>
+                  </button>
+                </sc-if>
+                <div style="flex:1;min-width:0;">
+                  <div style="{{ item.titleStyle }}">{{ item.title }}</div>
+                  <sc-if value="{{ item.notesPreview }}" hint-placeholder-val="{{ '' }}">
+                    <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ item.notesPreview }}</div>
+                  </sc-if>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                    <sc-if value="{{ item.hasDue }}" hint-placeholder-val="{{ false }}">
+                      <span style="{{ item.dueTextStyle }}">
+                        <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:14px;">schedule</span>{{ item.dueLabel }}
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ item.isRecurring }}" hint-placeholder-val="{{ false }}">
+                      <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:14px;color:var(--text-secondary);">repeat</span>
+                    </sc-if>
+                    <span style="{{ item.priorityPillStyle }}">{{ item.priorityLabel }}</span>
+                    <sc-if value="{{ item.projectName }}" hint-placeholder-val="{{ '' }}">
+                      <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary);">
+                        <span style="{{ item.projectDotStyle }}"></span>{{ item.projectName }}
+                      </span>
+                    </sc-if>
+                    <sc-for list="{{ item.tags }}" as="tag" hint-placeholder-count="0">
+                      <span style="font-size:11px;font-weight:600;color:var(--primary);background:var(--primary-tint);padding:2px 8px;border-radius:999px;">#{{ tag }}</span>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ item.hasSubtasks }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:10px;max-width:260px;">
+                      <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.ProgressBar" value="{{ item.subtaskPct }}" hint-size="100%,8px"></x-import>
+                      <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;">{{ item.subtaskDone }} / {{ item.subtaskTotal }} subtasks</div>
+                    </div>
+                  </sc-if>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;flex:none;">
+                  <button type="button" onClick="{{ item.deleteTask }}" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;color:var(--text-secondary);" aria-label="Delete task">
+                    <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:18px;">delete</span>
+                  </button>
+                </div>
+              </x-import>
+            </sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+    </div>
+  </main>
+
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(15,17,23,0.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;" onClick="{{ closeModal }}">
+      <div style="background:var(--surface);border-radius:22px;width:min(560px,100%);max-height:88vh;overflow-y:auto;padding:24px;animation:modalIn .18s ease;box-shadow:var(--shadow-raised);" onClick="{{ stopClickPropagation }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div style="font-size:18px;font-weight:800;">{{ modalTitleLabel }}</div>
+          <button type="button" onClick="{{ closeModal }}" style="background:none;border:none;cursor:pointer;display:flex;color:var(--text-secondary);" aria-label="Close">
+            <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:22px;">close</span>
+          </button>
+        </div>
+
+        <input type="text" value="{{ draft.title }}" onChange="{{ setDraftTitle }}" onKeyDown="{{ onTitleKeyDown }}" placeholder="Task title" autoFocus="{{ true }}" style="width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--outline);background:var(--surface-variant);color:var(--text-primary);font-size:16px;font-weight:600;margin-bottom:12px;"></input>
+
+        <textarea value="{{ draft.notes }}" onChange="{{ setDraftNotes }}" placeholder="Notes…" rows="3" style="width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--outline);background:var(--surface-variant);color:var(--text-primary);font-size:14px;margin-bottom:14px;resize:vertical;font-family:var(--font-sans);"></textarea>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <div style="flex:1;min-width:140px;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;margin-bottom:5px;">Project</div>
+            <select value="{{ draftProjectIdVal }}" onChange="{{ setDraftProject }}" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--outline);background:var(--surface);color:var(--text-primary);font-size:13px;">
+              <option value="">No project</option>
+              <sc-for list="{{ projectOptionsForSelect }}" as="po" hint-placeholder-count="3">
+                <option value="{{ po.id }}">{{ po.name }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div style="flex:1;min-width:140px;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;margin-bottom:5px;">Repeats</div>
+            <select value="{{ draft.recurrence }}" onChange="{{ setDraftRecurrence }}" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--outline);background:var(--surface);color:var(--text-primary);font-size:13px;">
+              <option value="none">Does not repeat</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;margin-bottom:5px;">Priority</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <sc-for list="{{ draftPriorityOptions }}" as="dp" hint-placeholder-count="4">
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Chip" selected="{{ dp.selected }}" onClick="{{ dp.onClick }}" hint-size="auto,32px">{{ dp.label }}</x-import>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <div style="flex:1;min-width:130px;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;margin-bottom:5px;">Due date</div>
+            <input type="date" value="{{ draftDueDateVal }}" onChange="{{ setDraftDueDate }}" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--outline);background:var(--surface);color:var(--text-primary);font-size:13px;"></input>
+          </div>
+          <div style="flex:1;min-width:120px;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;margin-bottom:5px;">Due time</div>
+            <input type="time" value="{{ draftDueTimeVal }}" onChange="{{ setDraftDueTime }}" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--outline);background:var(--surface);color:var(--text-primary);font-size:13px;"></input>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;margin-bottom:5px;">Tags</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <sc-for list="{{ draftTagsView }}" as="dt" hint-placeholder-count="0">
+              <span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--primary);background:var(--primary-tint);padding:4px 6px 4px 10px;border-radius:999px;">
+                #{{ dt.tag }}
+                <button type="button" onClick="{{ dt.onRemove }}" style="background:none;border:none;cursor:pointer;display:flex;color:var(--primary);padding:0;">
+                  <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:14px;">close</span>
+                </button>
+              </span>
+            </sc-for>
+            <input type="text" value="{{ draftTagInput }}" onChange="{{ onDraftTagInputChange }}" onKeyDown="{{ onTagInputKeyDown }}" placeholder="Add tag, Enter" style="flex:1;min-width:100px;padding:6px 10px;border-radius:999px;border:1.5px solid var(--outline);background:var(--surface);color:var(--text-primary);font-size:12px;"></input>
+          </div>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;">Subtasks</div>
+            <sc-if value="{{ draftHasSubtasks }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:11px;color:var(--text-secondary);">{{ draftSubtaskDone }} / {{ draftSubtaskTotal }}</div>
+            </sc-if>
+          </div>
+          <sc-if value="{{ draftHasSubtasks }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-bottom:8px;">
+              <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.ProgressBar" value="{{ draftSubtaskPct }}" hint-size="100%,8px"></x-import>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <sc-for list="{{ draftSubtasksView }}" as="st" hint-placeholder-count="0">
+              <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--surface-variant);">
+                <button type="button" onClick="{{ st.onToggle }}" style="background:none;border:none;cursor:pointer;display:flex;">
+                  <span class="material-symbols-rounded" style="{{ st.iconStyle }}">{{ st.icon }}</span>
+                </button>
+                <span style="{{ st.textStyle }}">{{ st.title }}</span>
+                <div style="flex:1;"></div>
+                <button type="button" onClick="{{ st.onRemove }}" style="background:none;border:none;cursor:pointer;display:flex;color:var(--text-secondary);">
+                  <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:16px;">close</span>
+                </button>
+              </div>
+            </sc-for>
+            <div style="display:flex;gap:6px;">
+              <input type="text" value="{{ draftSubtaskInput }}" onChange="{{ onDraftSubtaskInputChange }}" onKeyDown="{{ onSubtaskInputKeyDown }}" placeholder="Add subtask, Enter" style="flex:1;padding:8px 10px;border-radius:10px;border:1.5px solid var(--outline);background:var(--surface);color:var(--text-primary);font-size:13px;"></input>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <sc-if value="{{ isEditingTask }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Button" variant="destructive" onClick="{{ deleteDraftTask }}" hint-size="auto,44px">Delete</x-import>
+          </sc-if>
+          <div style="flex:1;"></div>
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Button" variant="text" onClick="{{ closeModal }}" hint-size="auto,44px">Cancel</x-import>
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Button" variant="filled" onClick="{{ saveDraft }}" disabled="{{ draftSaveDisabled }}" hint-size="auto,44px">Save</x-import>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ confirmBulkDelete }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(15,17,23,0.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;" onClick="{{ cancelBulkDeleteConfirm }}">
+      <div style="background:var(--surface);border-radius:22px;width:min(380px,100%);padding:22px;box-shadow:var(--shadow-raised);" onClick="{{ stopClickPropagation }}">
+        <div style="font-size:17px;font-weight:800;margin-bottom:8px;">Delete {{ bulkCount }} tasks?</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:18px;">This can be undone right after with the Undo toast.</div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Button" variant="text" onClick="{{ cancelBulkDeleteConfirm }}" hint-size="auto,44px">Cancel</x-import>
+          <x-import component-from-global-scope="LoksewaITOfficerDesignSystem_63ee15.Button" variant="destructive" onClick="{{ confirmBulkDeleteNow }}" hint-size="auto,44px">Delete</x-import>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showShortcuts }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(15,17,23,0.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;" onClick="{{ toggleShortcuts }}">
+      <div style="background:var(--surface);border-radius:22px;width:min(360px,100%);padding:22px;box-shadow:var(--shadow-raised);" onClick="{{ stopClickPropagation }}">
+        <div style="font-size:17px;font-weight:800;margin-bottom:14px;">Keyboard shortcuts</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ shortcutsList }}" as="sk" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:13px;color:var(--text-secondary);">{{ sk.desc }}</span>
+              <span style="font-size:12px;font-weight:700;background:var(--surface-variant);padding:3px 8px;border-radius:6px;">{{ sk.key }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toastVisible }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--on-background);color:var(--background);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-raised);z-index:70;animation:toastIn .2s ease;">
+      <span style="font-size:13px;font-weight:600;">{{ toastMessage }}</span>
+      <sc-if value="{{ toastHasAction }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ onToastAction }}" style="background:none;border:none;color:var(--indigo-light);font-weight:700;font-size:13px;cursor:pointer;">{{ toastActionLabel }}</button>
+      </sc-if>
+      <button type="button" onClick="{{ dismissToast }}" style="background:none;border:none;color:var(--background);opacity:0.6;cursor:pointer;display:flex;" aria-label="Dismiss">
+        <span class="material-symbols-rounded" style="font-family:'Material Symbols Rounded';font-size:16px;">close</span>
+      </button>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;compact&quot;,&quot;tsType&quot;:&quot;'comfortable'|'compact'&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;section&quot;:&quot;Behavior&quot;},&quot;showCompletedInAllView&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behavior&quot;}}">
+const STORAGE_KEY = 'loksewa-todo-app-v1';
+
+function uid(prefix) {
+  return (prefix || 't') + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function addDaysStr(dateStr, days) {
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function addMonthsStr(dateStr, months) {
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setMonth(d.getMonth() + months);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function computeNextDue(dateStr, freq) {
+  if (freq === 'daily') return addDaysStr(dateStr, 1);
+  if (freq === 'weekly') return addDaysStr(dateStr, 7);
+  if (freq === 'monthly') return addMonthsStr(dateStr, 1);
+  return dateStr;
+}
+function formatDueLabel(dueDate, dueTime) {
+  if (!dueDate) return null;
+  const today = todayStr();
+  const tmr = addDaysStr(today, 1);
+  let day;
+  if (dueDate === today) day = 'Today';
+  else if (dueDate === tmr) day = 'Tomorrow';
+  else {
+    const d = new Date(dueDate + 'T00:00:00');
+    day = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+  if (dueTime) {
+    const parts = dueTime.split(':');
+    const hh = parseInt(parts[0], 10);
+    const m = parts[1];
+    const ampm = hh >= 12 ? 'PM' : 'AM';
+    const h12 = ((hh + 11) % 12) + 1;
+    day += ' · ' + h12 + ':' + m + ' ' + ampm;
+  }
+  return day;
+}
+
+const PRIORITY_META = {
+  low: { label: 'Low', color: 'var(--on-surface-variant)' },
+  medium: { label: 'Medium', color: 'var(--primary)' },
+  high: { label: 'High', color: 'var(--orange)' },
+  urgent: { label: 'Urgent', color: 'var(--red)' },
+};
+const PRIORITY_ORDER = { urgent: 0, high: 1, medium: 2, low: 3 };
+
+function seedProjects() {
+  return [
+    { id: 'p-work', name: 'Work', icon: 'work', gradient: 'var(--grad-nrb)' },
+    { id: 'p-personal', name: 'Personal', icon: 'person', gradient: 'var(--grad-p1)' },
+    { id: 'p-shopping', name: 'Shopping', icon: 'shopping_cart', gradient: 'var(--grad-p2)' },
+  ];
+}
+function seedTasks() {
+  const today = todayStr();
+  const yesterday = addDaysStr(today, -1);
+  const in3 = addDaysStr(today, 3);
+  const past = addDaysStr(today, -6);
+  const now = new Date().toISOString();
+  return [
+    { id: uid(), title: 'Finish Q3 budget review', notes: 'Double-check travel line items with finance before sending.', projectId: 'p-work', priority: 'high', tags: ['finance'], dueDate: today, dueTime: '17:00', completed: false, completedAt: null, recurrence: 'none', order: 0, createdAt: now, subtasks: [{ id: uid('s'), title: 'Pull Q3 actuals', done: true }, { id: uid('s'), title: 'Send to finance', done: false }] },
+    { id: uid(), title: 'Book dentist appointment', notes: '', projectId: 'p-personal', priority: 'low', tags: [], dueDate: yesterday, dueTime: '', completed: false, completedAt: null, recurrence: 'none', order: 1, createdAt: now, subtasks: [] },
+    { id: uid(), title: 'Buy groceries', notes: 'Milk, eggs, bread, coffee.', projectId: 'p-shopping', priority: 'medium', tags: ['errands'], dueDate: today, dueTime: '', completed: false, completedAt: null, recurrence: 'weekly', order: 2, createdAt: now, subtasks: [] },
+    { id: uid(), title: 'Read design system docs', notes: '', projectId: 'p-personal', priority: 'low', tags: ['learning'], dueDate: null, dueTime: '', completed: false, completedAt: null, recurrence: 'none', order: 3, createdAt: now, subtasks: [] },
+    { id: uid(), title: 'Team standup notes', notes: 'Summarize blockers for the week.', projectId: 'p-work', priority: 'urgent', tags: [], dueDate: in3, dueTime: '09:30', completed: false, completedAt: null, recurrence: 'daily', order: 4, createdAt: now, subtasks: [] },
+    { id: uid(), title: 'Renew gym membership', notes: '', projectId: 'p-personal', priority: 'medium', tags: ['health'], dueDate: past, dueTime: '', completed: true, completedAt: now, recurrence: 'none', order: 5, createdAt: now, subtasks: [] },
+  ];
+}
+function sortTasks(list, sort) {
+  const arr = list.slice();
+  if (sort === 'due') {
+    arr.sort((a, b) => {
+      if (!a.dueDate && !b.dueDate) return a.order - b.order;
+      if (!a.dueDate) return 1;
+      if (!b.dueDate) return -1;
+      const ak = a.dueDate + (a.dueTime || '00:00');
+      const bk = b.dueDate + (b.dueTime || '00:00');
+      return ak < bk ? -1 : ak > bk ? 1 : 0;
+    });
+  } else if (sort === 'priority') {
+    arr.sort((a, b) => (PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]) || (a.order - b.order));
+  } else if (sort === 'created') {
+    arr.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+  } else if (sort === 'alpha') {
+    arr.sort((a, b) => a.title.localeCompare(b.title));
+  } else {
+    arr.sort((a, b) => a.order - b.order);
+  }
+  return arr;
+}
+function loadInitialState() {
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) saved = JSON.parse(raw);
+  } catch (e) { saved = null; }
+  let prefersDark = false;
+  try { prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+  if (saved && Array.isArray(saved.tasks) && Array.isArray(saved.projects)) {
+    return { tasks: saved.tasks, projects: saved.projects, theme: saved.theme || (prefersDark ? 'dark' : 'light'), sort: saved.sort || 'manual' };
+  }
+  return { tasks: seedTasks(), projects: seedProjects(), theme: prefersDark ? 'dark' : 'light', sort: 'manual' };
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const init = loadInitialState();
+    this.state = {
+      tasks: init.tasks, projects: init.projects, theme: init.theme, sort: init.sort,
+      currentView: { type: 'smart', key: 'all' },
+      search: '', filters: { priority: null, tag: null, due: 'any', status: 'active' },
+      filterOpen: false, bulkMode: false, selectedIds: [],
+      modalOpen: false, isNewTask: false, draftTask: null, draftTagInput: '', draftSubtaskInput: '',
+      confirmBulkDelete: false, newProjectInput: '', addingProject: false,
+      toast: null, showShortcuts: false,
+      isMobile: typeof window !== 'undefined' && window.innerWidth < 860,
+      sidebarOpen: false, dragId: null, dragOverId: null,
+      moveTargetOpen: false, bulkTagInput: '', bulkTagOpen: false,
+    };
+    this.searchRef = React.createRef();
+    this.fileInputRef = React.createRef();
+    this._toastTimer = null;
+    this.handleKeyDown = this.handleKeyDown.bind(this);
+    this.handleResize = this.handleResize.bind(this);
+  }
+  componentDidMount() {
+    window.addEventListener('keydown', this.handleKeyDown);
+    window.addEventListener('resize', this.handleResize);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.handleKeyDown);
+    window.removeEventListener('resize', this.handleResize);
+    if (this._toastTimer) clearTimeout(this._toastTimer);
+  }
+  handleResize() {
+    const isMobile = window.innerWidth < 860;
+    if (isMobile !== this.state.isMobile) this.setState({ isMobile });
+  }
+  persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks: this.state.tasks, projects: this.state.projects, theme: this.state.theme, sort: this.state.sort }));
+    } catch (e) {}
+  }
+  showToast(message, actionLabel, onAction) {
+    if (this._toastTimer) clearTimeout(this._toastTimer);
+    this.setState({ toast: { message, actionLabel, onAction } });
+    this._toastTimer = setTimeout(() => this.setState({ toast: null }), 5500);
+  }
+  dismissToast() {
+    if (this._toastTimer) clearTimeout(this._toastTimer);
+    this.setState({ toast: null });
+  }
+  handleKeyDown(e) {
+    const tag = ((e.target && e.target.tagName) || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+    if (e.key === 'Escape') {
+      if (this.state.modalOpen) this.closeModal();
+      else if (this.state.confirmBulkDelete) this.cancelBulkDeleteConfirm();
+      else if (this.state.showShortcuts) this.setState({ showShortcuts: false });
+      else if (this.state.filterOpen) this.setState({ filterOpen: false });
+      return;
+    }
+    if (typing) return;
+    if (e.key === 'n' || e.key === 'N') { e.preventDefault(); this.openNewTask(); }
+    else if (e.key === '/') { e.preventDefault(); if (this.searchRef.current) this.searchRef.current.focus(); }
+    else if (e.key === '?') { this.setState(s => ({ showShortcuts: !s.showShortcuts })); }
+  }
+  setView(view) {
+    this.setState(s => ({
+      currentView: view, bulkMode: false, selectedIds: [], filterOpen: false, sidebarOpen: false,
+      filters: { ...s.filters, status: (view.type === 'smart' && view.key === 'completed') ? 'completed' : 'active' },
+    }));
+  }
+  setSearch(v) { this.setState({ search: v }); }
+  toggleTheme() { this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' }), () => this.persist()); }
+  setSort(v) { this.setState({ sort: v }, () => this.persist()); }
+  toggleFilterOpen() { this.setState(s => ({ filterOpen: !s.filterOpen })); }
+  setFilterPriority(p) { this.setState(s => ({ filters: { ...s.filters, priority: s.filters.priority === p ? null : p } })); }
+  setFilterTag(t) { this.setState(s => ({ filters: { ...s.filters, tag: s.filters.tag === t ? null : t } })); }
+  setFilterDue(d) { this.setState(s => ({ filters: { ...s.filters, due: d } })); }
+  setFilterStatus(st) { this.setState(s => ({ filters: { ...s.filters, status: st } })); }
+  clearFilters() { this.setState(s => ({ filters: { priority: null, tag: null, due: 'any', status: s.filters.status } })); }
+  toggleSidebar() { this.setState(s => ({ sidebarOpen: !s.sidebarOpen })); }
+
+  openNewTask() {
+    const cv = this.state.currentView;
+    const projectId = cv.type === 'project' ? cv.id : (this.state.projects[0] ? this.state.projects[0].id : null);
+    this.setState({
+      isNewTask: true, modalOpen: true, draftTagInput: '', draftSubtaskInput: '',
+      draftTask: { id: uid(), title: '', notes: '', projectId, priority: 'medium', tags: [], dueDate: '', dueTime: '', recurrence: 'none', completed: false, completedAt: null, subtasks: [], createdAt: new Date().toISOString(), order: this.state.tasks.length },
+    });
+  }
+  openEditTask(task) {
+    this.setState({ isNewTask: false, modalOpen: true, draftTagInput: '', draftSubtaskInput: '', draftTask: { ...task, tags: task.tags.slice(), subtasks: task.subtasks.map(st => ({ ...st })) } });
+  }
+  closeModal() { this.setState({ modalOpen: false, draftTask: null }); }
+  updateDraft(field, value) { this.setState(s => ({ draftTask: { ...s.draftTask, [field]: value } })); }
+  saveDraft() {
+    const draft = this.state.draftTask;
+    if (!draft || !draft.title.trim()) return;
+    this.setState(s => {
+      const tasks = s.isNewTask ? [...s.tasks, draft] : s.tasks.map(t => (t.id === draft.id ? draft : t));
+      return { tasks, modalOpen: false, draftTask: null };
+    }, () => this.persist());
+  }
+  deleteDraftTask() {
+    const id = this.state.draftTask && this.state.draftTask.id;
+    if (!id) return;
+    this.setState({ modalOpen: false, draftTask: null });
+    this.deleteTask(id);
+  }
+  addDraftTag() {
+    const raw = this.state.draftTagInput.trim().replace(/,$/, '');
+    if (!raw) return;
+    this.setState(s => (s.draftTask.tags.includes(raw) ? { draftTagInput: '' } : { draftTask: { ...s.draftTask, tags: [...s.draftTask.tags, raw] }, draftTagInput: '' }));
+  }
+  removeDraftTag(tag) { this.setState(s => ({ draftTask: { ...s.draftTask, tags: s.draftTask.tags.filter(t => t !== tag) } })); }
+  addDraftSubtask() {
+    const raw = this.state.draftSubtaskInput.trim();
+    if (!raw) return;
+    this.setState(s => ({ draftTask: { ...s.draftTask, subtasks: [...s.draftTask.subtasks, { id: uid('s'), title: raw, done: false }] }, draftSubtaskInput: '' }));
+  }
+  toggleDraftSubtask(id) { this.setState(s => ({ draftTask: { ...s.draftTask, subtasks: s.draftTask.subtasks.map(st => (st.id === id ? { ...st, done: !st.done } : st)) } })); }
+  removeDraftSubtask(id) { this.setState(s => ({ draftTask: { ...s.draftTask, subtasks: s.draftTask.subtasks.filter(st => st.id !== id) } })); }
+
+  toggleComplete(id) {
+    const task = this.state.tasks.find(t => t.id === id);
+    if (!task) return;
+    if (task.completed) {
+      this.setState(s => ({ tasks: s.tasks.map(t => (t.id === id ? { ...t, completed: false, completedAt: null } : t)) }), () => this.persist());
+      return;
+    }
+    let spawnedId = null;
+    this.setState(s => {
+      let tasks = s.tasks.map(t => (t.id === id ? { ...t, completed: true, completedAt: new Date().toISOString() } : t));
+      if (task.recurrence !== 'none' && task.dueDate) {
+        spawnedId = uid();
+        const clone = { ...task, id: spawnedId, completed: false, completedAt: null, dueDate: computeNextDue(task.dueDate, task.recurrence), createdAt: new Date().toISOString(), order: tasks.length, subtasks: task.subtasks.map(st => ({ ...st, done: false })) };
+        tasks = [...tasks, clone];
+      }
+      return { tasks };
+    }, () => {
+      this.persist();
+      this.showToast(task.title + ' completed', 'Undo', () => this.undoComplete(id, spawnedId));
+    });
+  }
+  undoComplete(id, spawnedId) {
+    this.setState(s => ({ tasks: s.tasks.filter(t => t.id !== spawnedId).map(t => (t.id === id ? { ...t, completed: false, completedAt: null } : t)), toast: null }), () => this.persist());
+  }
+  deleteTask(id) {
+    const idx = this.state.tasks.findIndex(t => t.id === id);
+    if (idx < 0) return;
+    const removed = this.state.tasks[idx];
+    this.setState(s => ({ tasks: s.tasks.filter(t => t.id !== id), selectedIds: s.selectedIds.filter(x => x !== id) }), () => {
+      this.persist();
+      this.showToast(removed.title + ' deleted', 'Undo', () => this.undoDelete(removed, idx));
+    });
+  }
+  undoDelete(task, idx) {
+    this.setState(s => {
+      const tasks = s.tasks.slice();
+      tasks.splice(Math.min(idx, tasks.length), 0, task);
+      return { tasks, toast: null };
+    }, () => this.persist());
+  }
+
+  toggleBulkMode() { this.setState(s => ({ bulkMode: !s.bulkMode, selectedIds: [] })); }
+  toggleSelect(id) { this.setState(s => ({ selectedIds: s.selectedIds.includes(id) ? s.selectedIds.filter(x => x !== id) : [...s.selectedIds, id] })); }
+  clearSelection() { this.setState({ selectedIds: [], bulkMode: false }); }
+  bulkComplete() {
+    const ids = this.state.selectedIds;
+    this.setState(s => ({ tasks: s.tasks.map(t => (ids.includes(t.id) ? { ...t, completed: true, completedAt: new Date().toISOString() } : t)), selectedIds: [], bulkMode: false }), () => { this.persist(); this.showToast(ids.length + ' tasks completed', null); });
+  }
+  openBulkDeleteConfirm() { this.setState({ confirmBulkDelete: true }); }
+  cancelBulkDeleteConfirm() { this.setState({ confirmBulkDelete: false }); }
+  confirmBulkDeleteNow() {
+    const ids = this.state.selectedIds;
+    const removed = this.state.tasks.filter(t => ids.includes(t.id));
+    this.setState(s => ({ tasks: s.tasks.filter(t => !ids.includes(t.id)), selectedIds: [], bulkMode: false, confirmBulkDelete: false }), () => {
+      this.persist();
+      this.showToast(removed.length + ' tasks deleted', 'Undo', () => this.undoBulkDelete(removed));
+    });
+  }
+  undoBulkDelete(removed) { this.setState(s => ({ tasks: [...s.tasks, ...removed], toast: null }), () => this.persist()); }
+  bulkMoveToProject(projectId) {
+    const ids = this.state.selectedIds;
+    this.setState(s => ({ tasks: s.tasks.map(t => (ids.includes(t.id) ? { ...t, projectId: projectId || null } : t)), selectedIds: [], bulkMode: false, moveTargetOpen: false }), () => { this.persist(); this.showToast(ids.length + ' tasks moved', null); });
+  }
+  toggleMoveTarget() { this.setState(s => ({ moveTargetOpen: !s.moveTargetOpen })); }
+  toggleBulkTagInput() { this.setState(s => ({ bulkTagOpen: !s.bulkTagOpen, bulkTagInput: '' })); }
+  setBulkTagInput(v) { this.setState({ bulkTagInput: v }); }
+  applyBulkTag() {
+    const raw = this.state.bulkTagInput.trim();
+    if (!raw) return;
+    const ids = this.state.selectedIds;
+    this.setState(s => ({ tasks: s.tasks.map(t => (ids.includes(t.id) && !t.tags.includes(raw) ? { ...t, tags: [...t.tags, raw] } : t)), selectedIds: [], bulkMode: false, bulkTagOpen: false, bulkTagInput: '' }), () => { this.persist(); this.showToast('Tag added to ' + ids.length + ' tasks', null); });
+  }
+
+  toggleAddProject() { this.setState(s => ({ addingProject: !s.addingProject, newProjectInput: '' })); }
+  setNewProjectInput(v) { this.setState({ newProjectInput: v }); }
+  addProject() {
+    const name = this.state.newProjectInput.trim();
+    if (!name) return;
+    const gradients = ['var(--grad-nrb)', 'var(--grad-p1)', 'var(--grad-p2)'];
+    const g = gradients[this.state.projects.length % gradients.length];
+    const proj = { id: uid('p'), name, icon: 'label', gradient: g };
+    this.setState(s => ({ projects: [...s.projects, proj], addingProject: false, newProjectInput: '' }), () => this.persist());
+  }
+  deleteProject(id) {
+    const proj = this.state.projects.find(p => p.id === id);
+    if (!proj) return;
+    if (!window.confirm('Delete project "' + proj.name + '"? Its tasks will move to no project.')) return;
+    this.setState(s => ({
+      projects: s.projects.filter(p => p.id !== id),
+      tasks: s.tasks.map(t => (t.projectId === id ? { ...t, projectId: null } : t)),
+      currentView: (s.currentView.type === 'project' && s.currentView.id === id) ? { type: 'smart', key: 'all' } : s.currentView,
+    }), () => this.persist());
+  }
+
+  onDragStart(id) { this.setState({ dragId: id }); }
+  onDragOverItem(id) { if (id !== this.state.dragOverId) this.setState({ dragOverId: id }); }
+  onDragEnd() { this.setState({ dragId: null, dragOverId: null }); }
+  onDropItem(targetId) {
+    const dragId = this.state.dragId;
+    if (!dragId || dragId === targetId) { this.setState({ dragId: null, dragOverId: null }); return; }
+    this.setState(s => {
+      const tasks = s.tasks.slice();
+      const from = tasks.findIndex(t => t.id === dragId);
+      const to = tasks.findIndex(t => t.id === targetId);
+      if (from < 0 || to < 0) return { dragId: null, dragOverId: null };
+      const moved = tasks.splice(from, 1)[0];
+      tasks.splice(to, 0, moved);
+      tasks.forEach((t, i) => { t.order = i; });
+      return { tasks, dragId: null, dragOverId: null };
+    }, () => this.persist());
+  }
+
+  exportData() {
+    const data = JSON.stringify({ tasks: this.state.tasks, projects: this.state.projects }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'todo-export.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  triggerImport() { if (this.fileInputRef.current) this.fileInputRef.current.click(); }
+  handleImportFile(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!Array.isArray(parsed.tasks)) throw new Error('invalid');
+        this.setState({ tasks: parsed.tasks, projects: Array.isArray(parsed.projects) ? parsed.projects : this.state.projects }, () => { this.persist(); this.showToast('Data imported', null); });
+      } catch (err) { this.showToast('Import failed — invalid file', null); }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+  toggleShortcuts() { this.setState(s => ({ showShortcuts: !s.showShortcuts })); }
+
+  getFilteredTasks() {
+    const { tasks, currentView, search, filters } = this.state;
+    const showCompletedInAll = !!this.props.showCompletedInAllView;
+    const today = todayStr();
+    let list = tasks;
+    if (currentView.type === 'project') list = list.filter(t => t.projectId === currentView.id);
+    if (currentView.type === 'smart') {
+      const key = currentView.key;
+      if (key === 'today') list = list.filter(t => !t.completed && t.dueDate === today);
+      else if (key === 'upcoming') list = list.filter(t => !t.completed && t.dueDate && t.dueDate > today && t.dueDate <= addDaysStr(today, 7));
+      else if (key === 'overdue') list = list.filter(t => !t.completed && t.dueDate && t.dueDate < today);
+      else if (key === 'completed') list = list.filter(t => t.completed);
+      else list = showCompletedInAll ? list.slice() : list.filter(t => !t.completed);
+    }
+    if (currentView.type === 'project' && filters.status !== 'all') {
+      list = list.filter(t => (filters.status === 'completed' ? t.completed : !t.completed));
+    }
+    if (filters.priority) list = list.filter(t => t.priority === filters.priority);
+    if (filters.tag) list = list.filter(t => t.tags.includes(filters.tag));
+    if (filters.due && filters.due !== 'any') {
+      if (filters.due === 'today') list = list.filter(t => t.dueDate === today);
+      else if (filters.due === 'week') list = list.filter(t => t.dueDate && t.dueDate >= today && t.dueDate <= addDaysStr(today, 7));
+      else if (filters.due === 'overdue') list = list.filter(t => t.dueDate && t.dueDate < today && !t.completed);
+      else if (filters.due === 'none') list = list.filter(t => !t.dueDate);
+    }
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
+      list = list.filter(t => t.title.toLowerCase().includes(q) || (t.notes || '').toLowerCase().includes(q) || t.tags.some(tag => tag.toLowerCase().includes(q)));
+    }
+    return sortTasks(list, this.state.sort);
+  }
+
+  getTaskView(t, density) {
+    const today = todayStr();
+    const project = this.state.projects.find(p => p.id === t.projectId);
+    const pm = PRIORITY_META[t.priority] || PRIORITY_META.medium;
+    const isOverdue = !t.completed && t.dueDate && t.dueDate < today;
+    const isDueToday = !t.completed && t.dueDate === today;
+    const dueLabel = formatDueLabel(t.dueDate, t.dueTime);
+    const dueColor = t.completed ? 'var(--text-secondary)' : isOverdue ? 'var(--red)' : isDueToday ? 'var(--amber-deep)' : 'var(--text-secondary)';
+    const subtaskTotal = t.subtasks.length;
+    const subtaskDone = t.subtasks.filter(s => s.done).length;
+    const selected = this.state.selectedIds.includes(t.id);
+    const isDragOver = this.state.dragOverId === t.id;
+    const pad = density === 'compact' ? 12 : 16;
+    return {
+      id: t.id, title: t.title, completed: t.completed,
+      titleStyle: { fontSize: 15, fontWeight: 600, color: t.completed ? 'var(--text-secondary)' : 'var(--text-primary)', textDecoration: t.completed ? 'line-through' : 'none' },
+      notesPreview: t.notes ? (t.notes.length > 90 ? t.notes.slice(0, 90) + '…' : t.notes) : '',
+      priorityLabel: pm.label,
+      priorityPillStyle: { fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: 'var(--surface-variant)', color: pm.color, display: 'inline-flex', alignItems: 'center', gap: 4 },
+      dueLabel, hasDue: !!dueLabel,
+      dueTextStyle: { display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12, fontWeight: 600, color: dueColor },
+      isRecurring: t.recurrence !== 'none',
+      tags: t.tags,
+      projectName: project ? project.name : '',
+      projectDotStyle: { width: 8, height: 8, borderRadius: 3, background: project ? project.gradient : 'var(--outline)', display: 'inline-block' },
+      hasSubtasks: subtaskTotal > 0, subtaskDone, subtaskTotal, subtaskPct: subtaskTotal ? subtaskDone / subtaskTotal : 0,
+      checkIcon: t.completed ? 'check_circle' : 'radio_button_unchecked',
+      checkIconStyle: { fontFamily: "'Material Symbols Rounded'", fontSize: 24, color: t.completed ? 'var(--green)' : pm.color, fontVariationSettings: t.completed ? "'FILL' 1" : "'FILL' 0" },
+      selectIcon: selected ? 'check_box' : 'check_box_outline_blank',
+      selectIconStyle: { fontFamily: "'Material Symbols Rounded'", fontSize: 22, color: selected ? 'var(--primary)' : 'var(--on-surface-variant)' },
+      selected, isDragOver,
+      cardStyle: { display: 'flex', alignItems: 'flex-start', gap: 14, padding: pad, border: selected ? '2px solid var(--primary)' : (isDragOver ? '2px dashed var(--primary)' : '2px solid transparent'), opacity: t.completed ? 0.7 : 1 },
+      toggleComplete: (e) => { e.stopPropagation(); this.toggleComplete(t.id); },
+      openEdit: () => this.openEditTask(t),
+      deleteTask: (e) => { e.stopPropagation(); this.deleteTask(t.id); },
+      toggleSelect: (e) => { e.stopPropagation(); this.toggleSelect(t.id); },
+      onDragStart: () => this.onDragStart(t.id),
+      onDragOver: (e) => { e.preventDefault(); this.onDragOverItem(t.id); },
+      onDrop: (e) => { e.preventDefault(); this.onDropItem(t.id); },
+      onDragEnd: () => this.onDragEnd(),
+      draggableAttr: this.state.sort === 'manual',
+    };
+  }
+  getViewTitle() {
+    const v = this.state.currentView;
+    if (v.type === 'project') { const p = this.state.projects.find(x => x.id === v.id); return p ? p.name : 'Project'; }
+    if (v.type === 'stats') return 'Progress';
+    const titles = { all: 'All tasks', today: 'Today', upcoming: 'Upcoming', overdue: 'Overdue', completed: 'Completed' };
+    return titles[v.key] || 'Tasks';
+  }
+  getStats() {
+    const tasks = this.state.tasks;
+    const total = tasks.length;
+    const completed = tasks.filter(t => t.completed).length;
+    const pct = total ? completed / total : 0;
+    const doneDates = new Set(tasks.filter(t => t.completed && t.completedAt).map(t => t.completedAt.slice(0, 10)));
+    let streak = 0;
+    let d = new Date();
+    while (true) {
+      const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      if (doneDates.has(key)) { streak++; d.setDate(d.getDate() - 1); } else break;
+    }
+    const perProject = this.state.projects.map(p => {
+      const pt = tasks.filter(t => t.projectId === p.id);
+      const pc = pt.filter(t => t.completed).length;
+      return { id: p.id, name: p.name, total: pt.length, completed: pc, pct: pt.length ? pc / pt.length : 0 };
+    });
+    return { total, completed, pct, streak, perProject, pctLabel: Math.round(pct * 100) + '%', streakLabel: (streak > 0 ? '🔥 ' : '') + streak };
+  }
+
+  renderVals() {
+    const density = this.props.density === 'compact' ? 'compact' : 'comfortable';
+    const today = todayStr();
+    const tasks = this.state.tasks;
+    const cv = this.state.currentView;
+
+    const countAll = tasks.filter(t => !t.completed).length;
+    const countToday = tasks.filter(t => !t.completed && t.dueDate === today).length;
+    const countUpcoming = tasks.filter(t => !t.completed && t.dueDate && t.dueDate > today && t.dueDate <= addDaysStr(today, 7)).length;
+    const countOverdue = tasks.filter(t => !t.completed && t.dueDate && t.dueDate < today).length;
+    const countCompleted = tasks.filter(t => t.completed).length;
+
+    const smartViewDefs = [
+      { key: 'all', label: 'All', icon: 'inventory_2', count: countAll },
+      { key: 'today', label: 'Today', icon: 'today', count: countToday },
+      { key: 'upcoming', label: 'Upcoming', icon: 'date_range', count: countUpcoming },
+      { key: 'overdue', label: 'Overdue', icon: 'warning', count: countOverdue },
+      { key: 'completed', label: 'Completed', icon: 'task_alt', count: countCompleted },
+    ];
+    const smartViews = smartViewDefs.map(v => {
+      const sel = cv.type === 'smart' && cv.key === v.key;
+      return { ...v, onClick: () => this.setView({ type: 'smart', key: v.key }), rowStyle: { display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 12, cursor: 'pointer', background: sel ? 'var(--primary-container)' : 'transparent', color: sel ? 'var(--on-primary-container)' : 'var(--text-primary)' } };
+    });
+
+    const projectsView = this.state.projects.map(p => {
+      const count = tasks.filter(t => t.projectId === p.id && !t.completed).length;
+      const sel = cv.type === 'project' && cv.id === p.id;
+      return { id: p.id, name: p.name, icon: p.icon, gradient: p.gradient, count, onClick: () => this.setView({ type: 'project', id: p.id }), onDelete: (e) => { e.stopPropagation(); this.deleteProject(p.id); }, rowStyle: { display: 'flex', alignItems: 'center', gap: 12, padding: '8px 12px', borderRadius: 12, cursor: 'pointer', background: sel ? 'var(--primary-container)' : 'transparent', color: sel ? 'var(--on-primary-container)' : 'var(--text-primary)' } };
+    });
+
+    const tagMap = new Map();
+    tasks.forEach(t => t.tags.forEach(tag => tagMap.set(tag, (tagMap.get(tag) || 0) + 1)));
+    const tagsView = Array.from(tagMap.keys()).map(tag => ({ tag, selected: this.state.filters.tag === tag, onClick: () => this.setFilterTag(tag) }));
+
+    const filtered = this.getFilteredTasks();
+    const tasksView = filtered.map(t => this.getTaskView(t, density));
+
+    const priorityOptions = ['low', 'medium', 'high', 'urgent'].map(p => ({ key: p, label: PRIORITY_META[p].label, selected: this.state.filters.priority === p, onClick: () => this.setFilterPriority(p) }));
+    const dueFilterOptions = [
+      { key: 'any', label: 'Any date' }, { key: 'today', label: 'Today' }, { key: 'week', label: 'This week' }, { key: 'overdue', label: 'Overdue' }, { key: 'none', label: 'No date' },
+    ].map(o => ({ ...o, selected: this.state.filters.due === o.key, onClick: () => this.setFilterDue(o.key) }));
+    const statusFilterOptions = [
+      { key: 'active', label: 'Active' }, { key: 'completed', label: 'Completed' }, { key: 'all', label: 'All' },
+    ].map(o => ({ ...o, selected: this.state.filters.status === o.key, onClick: () => this.setFilterStatus(o.key) }));
+
+    const draft = this.state.draftTask;
+    const draftPriorityOptions = draft ? ['low', 'medium', 'high', 'urgent'].map(p => ({ key: p, label: PRIORITY_META[p].label, selected: draft.priority === p, onClick: () => this.updateDraft('priority', p) })) : [];
+    const draftTagsView = draft ? draft.tags.map(tag => ({ tag, onRemove: () => this.removeDraftTag(tag) })) : [];
+    const draftSubtasksView = draft ? draft.subtasks.map(st => ({
+      id: st.id, title: st.title,
+      icon: st.done ? 'check_box' : 'check_box_outline_blank',
+      iconStyle: { fontFamily: "'Material Symbols Rounded'", fontSize: 18, color: st.done ? 'var(--primary)' : 'var(--on-surface-variant)' },
+      textStyle: { flex: 1, fontSize: 13, color: st.done ? 'var(--text-secondary)' : 'var(--text-primary)', textDecoration: st.done ? 'line-through' : 'none' },
+      onToggle: () => this.toggleDraftSubtask(st.id), onRemove: () => this.removeDraftSubtask(st.id),
+    })) : [];
+    const draftSubtaskDone = draft ? draft.subtasks.filter(s => s.done).length : 0;
+    const draftSubtaskTotal = draft ? draft.subtasks.length : 0;
+    const draftSubtaskPct = draftSubtaskTotal ? draftSubtaskDone / draftSubtaskTotal : 0;
+
+    const stats = this.getStats();
+    const bulkCount = this.state.selectedIds.length;
+    const hasActiveFilters = !!(this.state.filters.priority || this.state.filters.tag || (this.state.filters.due && this.state.filters.due !== 'any'));
+
+    const isMobile = this.state.isMobile;
+    const sidebarOpen = this.state.sidebarOpen;
+    const sidebarStyle = isMobile
+      ? { position: 'fixed', top: 0, left: 0, bottom: 0, width: 280, zIndex: 40, transform: sidebarOpen ? 'translateX(0)' : 'translateX(-100%)', transition: 'transform .22s ease', background: 'var(--surface)', boxShadow: '0 0 0 1px var(--outline)' }
+      : { position: 'relative', width: 268, flex: 'none', background: 'var(--surface)', borderRight: '1px solid var(--outline)' };
+    const overlayStyle = { display: (isMobile && sidebarOpen) ? 'block' : 'none', position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', zIndex: 30 };
+
+    const viewIsStats = cv.type === 'stats';
+    let emptyIcon = 'inventory_2', emptyTitle = 'No tasks yet', emptySubtitle = 'Add your first task to get moving.';
+    if (cv.type === 'smart') {
+      if (cv.key === 'today') { emptyIcon = 'today'; emptyTitle = 'Nothing due today'; emptySubtitle = 'Enjoy the clear schedule, or add something for today.'; }
+      else if (cv.key === 'upcoming') { emptyIcon = 'date_range'; emptyTitle = 'Nothing coming up'; emptySubtitle = 'Tasks due in the next 7 days will show up here.'; }
+      else if (cv.key === 'overdue') { emptyIcon = 'task_alt'; emptyTitle = "You're all caught up"; emptySubtitle = 'No overdue tasks. Nice work.'; }
+      else if (cv.key === 'completed') { emptyIcon = 'task_alt'; emptyTitle = 'No completed tasks yet'; emptySubtitle = 'Finished tasks will appear here.'; }
+    } else if (cv.type === 'project') { emptyIcon = 'folder_open'; emptyTitle = 'This project is empty'; emptySubtitle = 'Add a task to this project.'; }
+
+    const filterOpen = this.state.filterOpen, bulkMode = this.state.bulkMode;
+    const toast = this.state.toast;
+
+    return {
+      theme: this.state.theme, isDark: this.state.theme === 'dark', themeToggle: () => this.toggleTheme(),
+      smartViews, projectsView, tagsView, hasTags: tagsView.length > 0,
+      tasksView, isEmpty: tasksView.length === 0, hasTasks: tasksView.length > 0,
+      viewTitle: this.getViewTitle(), viewIsStats, viewIsList: !viewIsStats,
+      taskCountLabel: tasksView.length + (tasksView.length === 1 ? ' task' : ' tasks'),
+      search: this.state.search, onSearchChange: (e) => this.setSearch(e.target.value), searchRef: this.searchRef,
+      sort: this.state.sort, onSortChange: (e) => this.setSort(e.target.value),
+      filterOpen, toggleFilterOpen: () => this.toggleFilterOpen(),
+      priorityOptions, dueFilterOptions, statusFilterOptions,
+      showStatusFilter: cv.type === 'project' || (cv.type === 'smart' && cv.key === 'all'),
+      clearFilters: () => this.clearFilters(), hasActiveFilters,
+      filterButtonStyle: { display: 'flex', alignItems: 'center', gap: 6, padding: '9px 14px', borderRadius: 999, border: (filterOpen || hasActiveFilters) ? '1.5px solid var(--primary)' : '1.5px solid var(--outline)', background: (filterOpen || hasActiveFilters) ? 'var(--primary-container)' : 'var(--surface)', color: (filterOpen || hasActiveFilters) ? 'var(--on-primary-container)' : 'var(--text-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer' },
+      bulkButtonStyle: { display: 'flex', alignItems: 'center', gap: 6, padding: '9px 14px', borderRadius: 999, border: bulkMode ? '1.5px solid var(--primary)' : '1.5px solid var(--outline)', background: bulkMode ? 'var(--primary-container)' : 'var(--surface)', color: bulkMode ? 'var(--on-primary-container)' : 'var(--text-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer' },
+      bulkMode, notBulkMode: !bulkMode, toggleBulkMode: () => this.toggleBulkMode(),
+      bulkCount, hasSelection: bulkCount > 0,
+      bulkActionBtnStyle: { background: 'var(--surface)', border: 'none', borderRadius: 999, padding: '8px 14px', fontSize: 12, fontWeight: 700, color: 'var(--on-primary-container)', cursor: 'pointer' },
+      bulkDeleteBtnStyle: { background: 'var(--error)', border: 'none', borderRadius: 999, padding: '8px 14px', fontSize: 12, fontWeight: 700, color: '#fff', cursor: 'pointer' },
+      bulkComplete: () => this.bulkComplete(), openBulkDeleteConfirm: () => this.openBulkDeleteConfirm(),
+      confirmBulkDelete: this.state.confirmBulkDelete, cancelBulkDeleteConfirm: () => this.cancelBulkDeleteConfirm(), confirmBulkDeleteNow: () => this.confirmBulkDeleteNow(),
+      clearSelection: () => this.clearSelection(),
+      moveTargetOpen: this.state.moveTargetOpen, toggleMoveTarget: () => this.toggleMoveTarget(),
+      moveProjectOptions: this.state.projects.map(p => ({ id: p.id, name: p.name, onClick: () => this.bulkMoveToProject(p.id) })),
+      bulkTagOpen: this.state.bulkTagOpen, toggleBulkTagInput: () => this.toggleBulkTagInput(),
+      bulkTagInput: this.state.bulkTagInput, onBulkTagInputChange: (e) => this.setBulkTagInput(e.target.value),
+      applyBulkTag: () => this.applyBulkTag(), onBulkTagKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.applyBulkTag(); } },
+      openNewTask: () => this.openNewTask(),
+      addingProject: this.state.addingProject, notAddingProject: !this.state.addingProject, toggleAddProject: () => this.toggleAddProject(),
+      newProjectInput: this.state.newProjectInput, setNewProjectInput: (e) => this.setNewProjectInput(e.target.value),
+      onProjectInputKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.addProject(); } },
+      addProject: () => this.addProject(),
+      goToStats: () => this.setState({ currentView: { type: 'stats' }, sidebarOpen: false }),
+      statsRowStyle: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 12, cursor: 'pointer', background: viewIsStats ? 'var(--primary-container)' : 'transparent', color: viewIsStats ? 'var(--on-primary-container)' : 'var(--text-primary)' },
+      modalOpen: this.state.modalOpen, isNewTask: this.state.isNewTask, isEditingTask: !this.state.isNewTask,
+      draft, draftPriorityOptions, draftTagsView, draftSubtasksView,
+      draftTagInput: this.state.draftTagInput, onDraftTagInputChange: (e) => this.setState({ draftTagInput: e.target.value }),
+      draftSubtaskInput: this.state.draftSubtaskInput, onDraftSubtaskInputChange: (e) => this.setState({ draftSubtaskInput: e.target.value }),
+      draftSubtaskDone, draftSubtaskTotal, draftSubtaskPct, draftHasSubtasks: draftSubtaskTotal > 0,
+      projectOptionsForSelect: this.state.projects,
+      closeModal: () => this.closeModal(), saveDraft: () => this.saveDraft(), deleteDraftTask: () => this.deleteDraftTask(),
+      setDraftTitle: (e) => this.updateDraft('title', e.target.value), setDraftNotes: (e) => this.updateDraft('notes', e.target.value),
+      setDraftProject: (e) => this.updateDraft('projectId', e.target.value === '' ? null : e.target.value),
+      setDraftRecurrence: (e) => this.updateDraft('recurrence', e.target.value),
+      setDraftDueDate: (e) => this.updateDraft('dueDate', e.target.value), setDraftDueTime: (e) => this.updateDraft('dueTime', e.target.value),
+      onTitleKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.saveDraft(); } },
+      onTagInputKeyDown: (e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); this.addDraftTag(); } },
+      onSubtaskInputKeyDown: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.addDraftSubtask(); } },
+      draftProjectIdVal: draft ? (draft.projectId || '') : '', draftDueDateVal: draft ? (draft.dueDate || '') : '', draftDueTimeVal: draft ? (draft.dueTime || '') : '',
+      modalTitleLabel: this.state.isNewTask ? 'New task' : 'Edit task',
+      draftSaveDisabled: !draft || !draft.title || !draft.title.trim(),
+      stopClickPropagation: (e) => e.stopPropagation(),
+      stats, statsPerProjectView: stats.perProject,
+      toast, toastVisible: !!toast, toastMessage: toast ? toast.message : '', toastActionLabel: toast ? toast.actionLabel : '', toastHasAction: !!(toast && toast.actionLabel),
+      onToastAction: () => { if (this.state.toast && this.state.toast.onAction) this.state.toast.onAction(); },
+      dismissToast: () => this.dismissToast(),
+      showShortcuts: this.state.showShortcuts, toggleShortcuts: () => this.toggleShortcuts(),
+      shortcutsList: [{ key: 'N', desc: 'New task' }, { key: '/', desc: 'Focus search' }, { key: 'Enter', desc: 'Save (in a text field)' }, { key: 'Esc', desc: 'Close dialog / cancel' }, { key: '?', desc: 'Toggle this panel' }],
+      exportData: () => this.exportData(), triggerImport: () => this.triggerImport(), fileInputRef: this.fileInputRef, handleImportFile: (e) => this.handleImportFile(e),
+      isMobile, sidebarOpen, toggleSidebar: () => this.toggleSidebar(), sidebarStyle, overlayStyle,
+      taskListStyle: { display: 'flex', flexDirection: 'column', gap: density === 'compact' ? 8 : 14 },
+      emptyIcon, emptyTitle, emptySubtitle,
+      badgeLg: 36, badgeMd: 28,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

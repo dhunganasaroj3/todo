@@ -1,0 +1,11 @@
+/* ============================================================
+   Loksewa IT Officer — Design System
+   Global entry point. Consumers link THIS file only.
+   Keep this as @import lines exclusively (no rules here).
+   ============================================================ */
+
+@import "./fonts.css";
+@import "./colors.css";
+@import "./typography.css";
+@import "./spacing.css";
+@import "./base.css";

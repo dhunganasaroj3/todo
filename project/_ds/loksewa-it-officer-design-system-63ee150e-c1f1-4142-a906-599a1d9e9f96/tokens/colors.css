@@ -1,0 +1,86 @@
+/* ============================================================
+   Loksewa IT Officer — Color tokens
+   "Indigo Scholar" palette. Light is the primary surface; dark
+   mirrors it. Values lifted verbatim from the Android app's
+   ui/theme/Theme.kt color schemes.
+   ============================================================ */
+
+:root {
+  /* ---- Brand core ---- */
+  --indigo:        #4C5FD5;  /* primary */
+  --indigo-light:  #8E9BFF;  /* primary on dark */
+  --amber:         #FFB020;  /* secondary / accent */
+  --amber-deep:    #B97800;  /* secondary on light surfaces */
+  --green:         #2BB673;  /* success / correct / tertiary */
+  --red:           #E5484D;  /* error / incorrect */
+  --orange:        #F2994A;  /* "Hard" rating */
+
+  /* ---- Per-exam accent identities (gradient stops) ---- */
+  --accent-nrb-a:  #5C6BF5;  /* NRB · indigo */
+  --accent-nrb-b:  #8E5CF7;
+  --accent-p1-a:   #13B6A0;  /* Lok Sewa Paper I · teal */
+  --accent-p1-b:   #1FA2C8;
+  --accent-p2-a:   #F0526B;  /* Lok Sewa Paper II · rose */
+  --accent-p2-b:   #F0883E;
+  --grad-nrb: linear-gradient(120deg, var(--accent-nrb-a), var(--accent-nrb-b));
+  --grad-p1:  linear-gradient(120deg, var(--accent-p1-a),  var(--accent-p1-b));
+  --grad-p2:  linear-gradient(120deg, var(--accent-p2-a),  var(--accent-p2-b));
+
+  /* ---- Light scheme (default) ---- */
+  --primary:               #4C5FD5;
+  --on-primary:            #FFFFFF;
+  --primary-container:     #DDE1FF;
+  --on-primary-container:  #101A52;
+  --secondary:             #B97800;
+  --on-secondary:          #FFFFFF;
+  --tertiary:              #2BB673;
+  --error:                 #E5484D;
+
+  --background:            #F7F8FC;
+  --on-background:         #15171E;
+  --surface:               #FFFFFF;
+  --on-surface:            #15171E;
+  --surface-variant:       #EEF0F6;
+  --on-surface-variant:    #565C68;
+  --outline:               #D3D7E0;
+  --outline-variant:       #E4E7EE;
+
+  /* ---- Semantic aliases (use these in components) ---- */
+  --text-primary:    var(--on-background);
+  --text-secondary:  var(--on-surface-variant);
+  --text-on-accent:  #FFFFFF;
+  --surface-card:    var(--surface);
+  --surface-sunken:  var(--surface-variant);
+  --border-card:     var(--outline);
+
+  /* Feedback tints (option rows, result banners) */
+  --green-tint: rgba(43, 182, 115, 0.15);
+  --red-tint:   rgba(229, 72, 77, 0.12);
+  --primary-tint: rgba(76, 95, 213, 0.15);
+}
+
+/* ---- Dark scheme ---- */
+:root[data-theme="dark"],
+.theme-dark {
+  --primary:               #8E9BFF;
+  --on-primary:            #0A1240;
+  --primary-container:     #293178;
+  --on-primary-container:  #DDE1FF;
+  --secondary:             #FFB020;
+  --on-secondary:          #3A2600;
+  --tertiary:              #2BB673;
+  --error:                 #E5484D;
+
+  --background:            #0F1117;
+  --on-background:         #E7E9EE;
+  --surface:               #171A22;
+  --on-surface:            #E7E9EE;
+  --surface-variant:       #1F2430;
+  --on-surface-variant:    #9AA3B2;
+  --outline:               #2C3340;
+  --outline-variant:       #2C3340;
+
+  --green-tint: rgba(43, 182, 115, 0.20);
+  --red-tint:   rgba(229, 72, 77, 0.18);
+  --primary-tint: rgba(142, 155, 255, 0.20);
+}

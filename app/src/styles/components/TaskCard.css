@@ -1,0 +1,228 @@
+.task-card {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-items: flex-start;
+}
+
+.task-card:hover {
+  background: var(--surface-variant);
+  border-color: var(--primary-container);
+}
+
+.task-card.completed {
+  opacity: 0.6;
+}
+
+.task-card.completed .task-title {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+
+.task-card.overdue {
+  border-left: 3px solid var(--red);
+}
+
+.task-card-left {
+  flex-shrink: 0;
+  padding-top: var(--space-1);
+}
+
+.task-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: 2px solid var(--on-background);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-checkbox:hover {
+  filter: brightness(0.9);
+}
+
+.task-checkbox input {
+  display: none;
+}
+
+.task-checkbox.priority-low {
+  border-color: var(--on-background);
+}
+
+.task-checkbox.priority-medium {
+  border-color: var(--primary);
+}
+
+.task-checkbox.priority-high {
+  border-color: var(--orange);
+}
+
+.task-checkbox.priority-urgent {
+  border-color: var(--red);
+}
+
+.task-card.completed .task-checkbox {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.task-card.completed .task-checkbox::after {
+  content: "✓";
+  font-size: 12px;
+  color: white;
+  font-weight: bold;
+}
+
+.select-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: 2px solid var(--outline);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.select-checkbox .material-symbols-rounded {
+  font-size: 14px;
+  color: white;
+}
+
+.select-checkbox.checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.task-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.task-title {
+  font-size: var(--size-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-word;
+  flex: 1;
+}
+
+.task-notes {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--size-xs);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.task-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.due-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background: var(--surface-variant);
+  border-radius: var(--radius-sm);
+  font-size: var(--size-xs);
+  color: var(--text-secondary);
+}
+
+.due-label.overdue {
+  color: var(--red);
+  background: rgba(255, 67, 54, 0.1);
+}
+
+.due-label.today {
+  color: var(--amber-deep);
+  background: rgba(251, 192, 45, 0.1);
+}
+
+.due-label span:first-child {
+  font-size: 16px;
+}
+
+.tags {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.subtasks-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background: var(--surface-variant);
+  border-radius: var(--radius-sm);
+  font-size: var(--size-xs);
+  color: var(--text-secondary);
+}
+
+.subtasks-summary span:first-child {
+  font-size: 16px;
+}
+
+.task-recurrence {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--on-surface-variant);
+}
+
+.task-card.compact {
+  padding: var(--space-2);
+  gap: var(--space-2);
+}
+
+.task-card.compact .task-title {
+  font-size: var(--size-xs);
+}
+
+.task-card.compact .task-notes {
+  display: none;
+}
+
+.task-card.compact .task-metadata {
+  gap: var(--space-1);
+}
+
+.task-card[draggable="true"] {
+  cursor: grab;
+}
+
+.task-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.task-card.drag-over {
+  border-top: 2px dashed var(--primary);
+  padding-top: calc(var(--space-3) - 2px);
+}
